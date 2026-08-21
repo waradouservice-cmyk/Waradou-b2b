@@ -79,7 +79,7 @@ app.post('/api/v1/payments/initiate', async (req, res) => {
     });
 
   } catch (error) {
-    return res.status(500).json({ success: false, error: 'Erreur lors de l\'initiation USSD.' });
+    return res.status(500).json({ success: false, error: error.response ? error.response.data : error.message });
   }
 });
 
